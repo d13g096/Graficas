@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Gráficas de Pastel</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        /* Contenedor en cuadrícula para las 12 gráficas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        /* Estilo de la tarjeta que contiene cada gráfica */
+        .chart-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .chart-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #34495e;
+            text-align: center;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 250px;
+            height: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Panel de Indicadores (12 Gráficas de Pastel)</h1>
+
+    <div class="grid-container">
+        <div class="chart-card">
+            <h3>¿Con qué frecuencia realizas actividades en linea?</h3>
+            <div class="chart-container"><canvas id="chart1"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Qué dispositivo utilizas principalmente para conectarte a Internet?</h3>
+            <div class="chart-container"><canvas id="chart2"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Cuál es tu principal motivo para usar Internet?</h3>
+            <div class="chart-container"><canvas id="chart3"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Qué tipo de contenido consumes con mayor frecuencia?</h3>
+            <div class="chart-container"><canvas id="chart4"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Cuánto tiempo dedicas al día a actividades en Internet?</h3>
+            <div class="chart-container"><canvas id="chart5"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Te sientes seguro al proporcionar tus datos personales en sitios web?</h3>
+            <div class="chart-container"><canvas id="chart6"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Has realizado compras o pagos de servicios por Internet?</h3>
+            <div class="chart-container"><canvas id="chart7"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Consideras que el uso de Internet mejora tu productividad?</h3>
+            <div class="chart-container"><canvas id="chart8"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Qué red social o plataforma utilizas más?</h3>
+            <div class="chart-container"><canvas id="chart9"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Te gustaría aprender a usar nuevas herramientas o plataformas digitales?</h3>
+            <div class="chart-container"><canvas id="chart10"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Dónde te conectas con mayor frecuencia a Internet?</h3>
+            <div class="chart-container"><canvas id="chart11"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>¿Qué tan importante es el Internet en tu vida diaria?</h3>
+            <div class="chart-container"><canvas id="chart12"></canvas></div>
+        </div>
+    </div>
+
+    <script>
+        // Paleta de colores reutilizable (puedes añadir o cambiar estos colores en formato HEX)
+        const coloresValores = ['#ff6384', '#36a2eb', '#cc65fe', '#ffce56', '#4bc0c0', '#ff9f40'];
+
+        // Función auxiliar para crear las gráficas rápidamente
+        function createPieChart(canvasId, labels, data) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: coloresValores.slice(0, data.length),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // =========================================================
+        // SECCIÓN EDITABLE: MODIFICA LOS DATOS DE LAS GRÁFICAS AQUÍ
+        // =========================================================
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 1 ---
+        createPieChart('chart1', 
+            ['Diariamente', 'Varias veces a la semana', 'Ocasionalmente o nunca'], // Etiquetas (Categorías)
+            [35, 10, 5]                  // Valores correspondientes
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 2 ---
+        createPieChart('chart2', 
+            ['Teléfono móvil', 'Computadora/Laptop', 'Ocasionalmente o nunca'], 
+            [40, 8, 2]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 3 ---
+        createPieChart('chart3', 
+            ['Estudios o trabajo', 'Entretenimiento y redes sociales','Compras o trámites'], 
+            [15, 30, 5]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 4 ---
+        createPieChart('chart4', 
+            ['Videos y peliculas', 'Redes sociales y noticias', 'Cursos y material educativo'], 
+            [15, 30, 5]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 5 ---
+        createPieChart('chart5', 
+            ['Menos de dos horas', 'Entre 3 y 5 horas', 'Más de 5 horas'], 
+            [8, 17, 25]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 6 ---
+        createPieChart('chart6', 
+            ['Siempre tengo cuidado', 'Aveces, depende del sitio', 'No, me preocupo por mi privacidad'], 
+            [12, 28, 10]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 7 ---
+        createPieChart('chart7', 
+            ['Si, frecuentemente', 'Si, pero muy pocas veces', 'Nunca lo he hecho'], 
+            [20, 20, 10]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 8 ---
+        createPieChart('chart8', 
+            ['Si, mucho', 'Aveces ayuda, otras distrae', 'No, me distrae'], 
+            [15, 28, 7]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 9 ---
+        createPieChart('chart9', 
+            ['Facebook/Instagram', 'WhatsApp/Telegram', 'Youtube/Tiktok'], 
+            [15, 20, 15]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 10 ---
+        createPieChart('chart10', 
+            ['Si, me interesa', 'Tal vez, si es necesario', 'NO'], 
+            [30, 15, 5]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 11 ---
+        createPieChart('chart11', 
+            ['En casa', 'En la escuela o trabajo', 'En lugares púbicos (cafés, parques, etc.)'], 
+            [35, 10, 5]
+        );
+
+        // --- CONFIGURACIÓN DE DATOS: GRÁFICA 12 ---
+        createPieChart('chart12', 
+            ['Muy importante', 'Moderadamente importante', 'Poco o nada importante'], 
+            [30, 15, 5]
+        );
+
+    </script>
+</body>
+</html>
